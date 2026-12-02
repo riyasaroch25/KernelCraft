@@ -1,11 +1,15 @@
 #include "PriorityScheduler.h"
 #include <iostream>
+<<<<<<< HEAD
 #include <vector>
+=======
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
 using namespace std;
 
 SchedulingResult PriorityScheduler::run(Process processes[], int n)
 {
+<<<<<<< HEAD
     if (n <= 0)
     {
         cout << "No processes to schedule.\n";
@@ -13,6 +17,9 @@ SchedulingResult PriorityScheduler::run(Process processes[], int n)
     }
 
     vector<bool> completed(n, false);
+=======
+    bool completed[n] = {false};
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
     int currentTime = 0;
     int completedCount = 0;

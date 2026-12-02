@@ -18,12 +18,15 @@ ProcessManager::ProcessManager()
 
 ProcessManager::~ProcessManager()
 {
+<<<<<<< HEAD
     clear();
 }
 
 // Delete every node and leave an empty list
 void ProcessManager::clear()
 {
+=======
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
     ProcessNode* temp;
 
     while (head != nullptr)
@@ -34,6 +37,7 @@ void ProcessManager::clear()
     }
 }
 
+<<<<<<< HEAD
 const ProcessNode* ProcessManager::getHead() const
 {
     return head;
@@ -58,12 +62,21 @@ bool ProcessManager::insertProcess(Process p)
         return false;
     }
 
+=======
+// Insert process
+void ProcessManager::insertProcess(Process p)
+{
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
     ProcessNode* newNode = new ProcessNode(p);
 
     if (head == nullptr)
     {
         head = newNode;
+<<<<<<< HEAD
         return true;
+=======
+        return;
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
     }
 
     ProcessNode* temp = head;
@@ -74,7 +87,10 @@ bool ProcessManager::insertProcess(Process p)
     }
 
     temp->next = newNode;
+<<<<<<< HEAD
     return true;
+=======
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 }
 
 // Search process by PID

@@ -1,6 +1,9 @@
 #include "Optimal.h"
 #include <iostream>
+<<<<<<< HEAD
 #include <vector>
+=======
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 using namespace std;
 
 PageReplacementResult Optimal::run(int pages[], int n, int frames)
@@ -11,9 +14,16 @@ PageReplacementResult Optimal::run(int pages[], int n, int frames)
         return{0, 0};
     }
 
+<<<<<<< HEAD
     vector<int> memory(frames, -1);
 
 
+=======
+    int memory[frames];
+
+    for (int i = 0; i < frames; i++)
+        memory[i] = -1;
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
     int pageFaults = 0;
 

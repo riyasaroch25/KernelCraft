@@ -1,21 +1,33 @@
 #ifndef FILE_SYSTEM_H
 #define FILE_SYSTEM_H
 
+<<<<<<< HEAD
 #include <string>
+=======
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 #include "FileNode.h"
 
 class FileSystem
 {
 private:
     FileNode* root;
+<<<<<<< HEAD
     FileNode* findNode(FileNode* current, std::string name);
     void displayRecursive(FileNode* node, int level);
     void deleteRecursive(FileNode* node);
     bool deleteNode(FileNode* current, std::string name);
+=======
+
+    FileNode* findNode(FileNode* current, string name);
+    void displayRecursive(FileNode* node, int level);
+    void deleteRecursive(FileNode* node);
+    bool deleteNode(FileNode* current, string name);
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
 public:
     FileSystem();
     ~FileSystem();
+<<<<<<< HEAD
     FileSystem(const FileSystem&) = delete;
     FileSystem& operator=(const FileSystem&) = delete;
 
@@ -32,3 +44,16 @@ public:
 };
 
 #endif
+=======
+
+    bool createDirectory(string name, string parentName);
+    bool createFile(string name, string parentName);
+
+    bool search(string name);
+    bool remove(string name);
+
+    void display();
+};
+
+#endif
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482

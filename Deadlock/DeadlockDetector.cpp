@@ -15,6 +15,7 @@ void DeadlockDetector::run(
         return;
     }
 
+<<<<<<< HEAD
     if (edges == nullptr && edgeCount > 0)
     {
         cout << "Invalid edge list.\n";
@@ -36,6 +37,14 @@ void DeadlockDetector::run(
 
     for (int i = 0; i < edgeCount; i++)
         graph.addEdge(edges[i][0], edges[i][1]);
+=======
+    Graph graph(processes);
+
+    for (int i = 0; i < edgeCount; i++)
+    {
+        graph.addEdge(edges[i][0], edges[i][1]);
+    }
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
     cout << "\n===== DEADLOCK DETECTION =====\n";
 

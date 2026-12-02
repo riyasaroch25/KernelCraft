@@ -31,19 +31,27 @@ private:
 public:
     ProcessManager();
     ~ProcessManager();
+<<<<<<< HEAD
     ProcessManager(const ProcessManager&) = delete;
     ProcessManager& operator=(const ProcessManager&) = delete;
     
     bool insertProcess(Process p);
+=======
+    
+    void insertProcess(Process p);
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
     bool deleteProcess(int pid);
     ProcessNode* searchProcess(int pid);
     void displayProcesses();
     bool updateStatus(int pid, string newStatus);
+<<<<<<< HEAD
 
     // Read-only traversal and reset, used by the persistence layer.
     const ProcessNode* getHead() const;
     int count() const;
     void clear();
+=======
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 };
 
 #endif

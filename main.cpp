@@ -1,7 +1,11 @@
+<<<<<<< HEAD
 #include <fstream>
 #include <iostream>
 #include <limits>
 #include <vector>
+=======
+#include <iostream>
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 #include <string>
 
 #include "Process/Process.h"
@@ -14,6 +18,7 @@
 
 #include "FileSystem/FileSystem.h"
 
+<<<<<<< HEAD
 #include "Memory/FIFO.h"
 #include "Memory/LRU.h"
 #include "Memory/Optimal.h"
@@ -35,6 +40,13 @@ using namespace std;
 static KernelSession session;
 static PersistenceManager persistence;
 
+=======
+#include "DiskScheduling/DiskScheduler.h"
+#include "DiskScheduling/DiskComparison.h"
+
+using namespace std;
+
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 void processMenu();
 void cpuMenu();
 void memoryMenu();
@@ -42,6 +54,7 @@ void pageReplacementMenu();
 void deadlockMenu();
 void fileSystemMenu();
 void diskMenu();
+<<<<<<< HEAD
 void persistenceMenu();
 bool confirmExit();
 
@@ -114,6 +127,8 @@ int chooseInputSource(DataModule module)
 
     return 0;
 }
+=======
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
 int main()
 {
@@ -129,6 +144,7 @@ int main()
         cout << "5. Deadlock Detection\n";
         cout << "6. File System\n";
         cout << "7. Disk Scheduling\n";
+<<<<<<< HEAD
         cout << "8. Data Persistence (Save / Load)\n";
         cout << "9. Exit\n";
 
@@ -141,6 +157,12 @@ int main()
 
             break;
         }
+=======
+        cout << "8. Exit\n";
+
+        cout << "Enter choice: ";
+        cin >> choice;
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
         switch (choice)
         {
@@ -173,6 +195,7 @@ int main()
             break;
 
         case 8:
+<<<<<<< HEAD
             persistenceMenu();
             break;
 
@@ -181,20 +204,31 @@ int main()
                 cout << "Exiting KernelCraft...\n";
             else
                 choice = 0;
+=======
+            cout << "Exiting KernelCraft...\n";
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
             break;
 
         default:
             cout << "Invalid choice!\n";
         }
 
+<<<<<<< HEAD
     } while (choice != 9);
+=======
+    } while (choice != 8);
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
     return 0;
 }
 
 void processMenu()
 {
+<<<<<<< HEAD
     ProcessManager& pm = session.processes;
+=======
+    ProcessManager pm;
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
     int choice;
 
     do
@@ -207,9 +241,13 @@ void processMenu()
         cout << "5. Update Process Status\n";
         cout << "6. Back to Main Menu\n";
         cout << "Enter choice: ";
+<<<<<<< HEAD
 
         if (!readChoice(choice))
             choice = 6;
+=======
+        cin >> choice;
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
         switch (choice)
         {
@@ -217,12 +255,17 @@ void processMenu()
         {
             Process p;
 
+<<<<<<< HEAD
             cout << "Enter PID (non-negative and unique): ";
+=======
+            cout << "Enter PID: ";
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
             cin >> p.pid;
 
             cout << "Enter Name: ";
             cin >> p.name;
 
+<<<<<<< HEAD
             cout << "Enter Arrival Time (0 or greater): ";
             cin >> p.arrivalTime;
 
@@ -230,11 +273,21 @@ void processMenu()
             cin >> p.burstTime;
 
             cout << "Enter Priority (0 or greater): ";
+=======
+            cout << "Enter Arrival Time: ";
+            cin >> p.arrivalTime;
+
+            cout << "Enter Burst Time: ";
+            cin >> p.burstTime;
+
+            cout << "Enter Priority: ";
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
             cin >> p.priority;
 
             cout << "Enter Status: ";
             cin >> p.status;
 
+<<<<<<< HEAD
             if (p.pid < 0 || p.arrivalTime < 0 || p.burstTime <= 0 || p.priority < 0)
             {
                 cout << "Invalid process data. PID, arrival time and priority must be non-negative; burst time must be positive.\n";
@@ -248,6 +301,11 @@ void processMenu()
             {
                 cout << "A process with this PID already exists. Use a unique PID.\n";
             }
+=======
+            pm.insertProcess(p);
+
+            cout << "Process inserted successfully.\n";
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
             break;
         }
 
@@ -259,10 +317,14 @@ void processMenu()
             cin >> pid;
 
             if (pm.deleteProcess(pid))
+<<<<<<< HEAD
             {
                 markModified(MODULE_PROCESS);
                 cout << "Process deleted successfully.\n";
             }
+=======
+                cout << "Process deleted successfully.\n";
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
             else
                 cout << "Process not found.\n";
 
@@ -316,10 +378,14 @@ void processMenu()
             cin >> status;
 
             if (pm.updateStatus(pid, status))
+<<<<<<< HEAD
             {
                 markModified(MODULE_PROCESS);
                 cout << "Status updated successfully.\n";
             }
+=======
+                cout << "Status updated successfully.\n";
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
             else
                 cout << "Process not found.\n";
 
@@ -336,33 +402,54 @@ void processMenu()
     } while (choice != 6);
 }
 
+<<<<<<< HEAD
 // Reads a new CPU process list. Returns false (leaving active data unchanged) on invalid input.
 bool enterCpuProcesses()
 {
     int n;
 
+=======
+void cpuMenu()
+{
+    int n;
+
+    cout << "\n===== CPU SCHEDULING =====\n";
+
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
     cout << "Enter number of processes: ";
     cin >> n;
 
     if (n <= 0)
     {
         cout << "Invalid number of processes.\n";
+<<<<<<< HEAD
         return false;
     }
 
     vector<Process> processes(n);
     vector<int> usedPIDs;
+=======
+        return;
+    }
+
+    Process* processes = new Process[n];
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
     for (int i = 0; i < n; i++)
     {
         cout << "\nProcess " << i + 1 << endl;
 
+<<<<<<< HEAD
         cout << "PID (non-negative and unique): ";
+=======
+        cout << "PID: ";
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
         cin >> processes[i].pid;
 
         cout << "Name: ";
         cin >> processes[i].name;
 
+<<<<<<< HEAD
         cout << "Arrival Time (0 or greater): ";
         cin >> processes[i].arrivalTime;
 
@@ -482,13 +569,30 @@ void cpuMenu()
     }
 
     int n = static_cast<int>(session.cpu.processes.size());
+=======
+        cout << "Arrival Time: ";
+        cin >> processes[i].arrivalTime;
+
+        cout << "Burst Time: ";
+        cin >> processes[i].burstTime;
+
+        cout << "Priority: ";
+        cin >> processes[i].priority;
+
+        processes[i].status = "Ready";
+    }
+
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
     int choice;
 
     do
     {
+<<<<<<< HEAD
         // Algorithms receive a copy so a run can never change the active data.
         vector<Process> processes = session.cpu.processes;
 
+=======
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
         cout << "\n===== CPU SCHEDULING MENU =====\n";
         cout << "1. FCFS\n";
         cout << "2. SJF\n";
@@ -497,33 +601,49 @@ void cpuMenu()
         cout << "5. Compare All Algorithms\n";
         cout << "6. Back to Main Menu\n";
         cout << "Enter choice: ";
+<<<<<<< HEAD
 
         if (!readChoice(choice))
             choice = 6;
+=======
+        cin >> choice;
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
         switch (choice)
         {
         case 1:
         {
             FCFS fcfs;
+<<<<<<< HEAD
             fcfs.run(processes.data(), n);
             recordCpuRun("FCFS", 0);
+=======
+            fcfs.run(processes, n);
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
             break;
         }
 
         case 2:
         {
             SJF sjf;
+<<<<<<< HEAD
             sjf.run(processes.data(), n);
             recordCpuRun("SJF", 0);
+=======
+            sjf.run(processes, n);
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
             break;
         }
 
         case 3:
         {
             PriorityScheduler priority;
+<<<<<<< HEAD
             priority.run(processes.data(), n);
             recordCpuRun("PRIORITY", 0);
+=======
+            priority.run(processes, n);
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
             break;
         }
 
@@ -541,8 +661,12 @@ void cpuMenu()
             }
 
             RoundRobin rr;
+<<<<<<< HEAD
             rr.run(processes.data(), n, quantum);
             recordCpuRun("RR", quantum);
+=======
+            rr.run(processes, n, quantum);
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
             break;
         }
 
@@ -560,7 +684,11 @@ void cpuMenu()
             }
 
             SchedulingComparison comparison;
+<<<<<<< HEAD
             comparison.compare(processes.data(), n, quantum);
+=======
+            comparison.compare(processes, n, quantum);
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
             break;
         }
 
@@ -572,6 +700,7 @@ void cpuMenu()
         }
 
     } while (choice != 6);
+<<<<<<< HEAD
 }
 
 // Reads new memory blocks and process sizes. Returns false on invalid input.
@@ -579,16 +708,35 @@ bool enterMemoryData()
 {
     int n;
 
+=======
+
+    delete[] processes;
+}
+
+void memoryMenu()
+{
+    int n;
+
+    cout << "\n===== MEMORY MANAGEMENT =====\n";
+
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
     cout << "Enter number of memory blocks: ";
     cin >> n;
 
     if (n <= 0)
     {
         cout << "Invalid number of blocks.\n";
+<<<<<<< HEAD
         return false;
     }
 
     vector<int> blocks(n);
+=======
+        return;
+    }
+
+    int* blocks = new int[n];
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
     cout << "\nEnter memory block sizes:\n";
 
@@ -596,11 +744,14 @@ bool enterMemoryData()
     {
         cout << "Block " << i + 1 << ": ";
         cin >> blocks[i];
+<<<<<<< HEAD
         if (blocks[i] <= 0)
         {
             cout << "Block size must be positive.\n";
             return false;
         }
+=======
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
     }
 
     int processCount;
@@ -611,10 +762,18 @@ bool enterMemoryData()
     if (processCount <= 0)
     {
         cout << "Invalid number of processes.\n";
+<<<<<<< HEAD
         return false;
     }
 
     vector<int> processes(processCount);
+=======
+        delete[] blocks;
+        return;
+    }
+
+    int* processes = new int[processCount];
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
     cout << "\nEnter process memory requirements:\n";
 
@@ -622,6 +781,7 @@ bool enterMemoryData()
     {
         cout << "Process " << i + 1 << ": ";
         cin >> processes[i];
+<<<<<<< HEAD
         if (processes[i] <= 0)
         {
             cout << "Process memory requirement must be positive.\n";
@@ -671,6 +831,10 @@ void memoryMenu()
     const int* processes = session.memory.processes.data();
     int n = static_cast<int>(session.memory.blocks.size());
     int processCount = static_cast<int>(session.memory.processes.size());
+=======
+    }
+
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
     int choice;
 
     do
@@ -681,13 +845,18 @@ void memoryMenu()
         cout << "3. Worst Fit\n";
         cout << "4. Back to Main Menu\n";
         cout << "Enter choice: ";
+<<<<<<< HEAD
 
         if (!readChoice(choice))
             choice = 4;
+=======
+        cin >> choice;
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
         switch (choice)
         {
         case 1:
+<<<<<<< HEAD
         {
             MemoryAllocation allocator;
             allocator.firstFit(blocks, n, processes, processCount);
@@ -710,6 +879,18 @@ void memoryMenu()
             recordMemoryRun("WORST_FIT", 3);
             break;
         }
+=======
+            // Call your First Fit implementation here
+            break;
+
+        case 2:
+            // Call your Best Fit implementation here
+            break;
+
+        case 3:
+            // Call your Worst Fit implementation here
+            break;
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
         case 4:
             break;
@@ -719,6 +900,7 @@ void memoryMenu()
         }
 
     } while (choice != 4);
+<<<<<<< HEAD
 }
 
 // Reads a new reference string and frame count. Returns false on invalid input.
@@ -726,28 +908,51 @@ bool enterPageData()
 {
     int n;
 
+=======
+
+    delete[] blocks;
+    delete[] processes;
+}
+
+void pageReplacementMenu()
+{
+    int n;
+
+    cout << "\n===== PAGE REPLACEMENT =====\n";
+
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
     cout << "Enter number of page references: ";
     cin >> n;
 
     if (n <= 0)
     {
         cout << "Invalid number of references.\n";
+<<<<<<< HEAD
         return false;
     }
 
     vector<int> pages(n);
+=======
+        return;
+    }
+
+    int* pages = new int[n];
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
     cout << "Enter page reference string:\n";
 
     for (int i = 0; i < n; i++)
     {
         cin >> pages[i];
+<<<<<<< HEAD
 
         if (pages[i] < 0)
         {
             cout << "Page numbers must be 0 or greater.\n";
             return false;
         }
+=======
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
     }
 
     int frames;
@@ -758,6 +963,7 @@ bool enterPageData()
     if (frames <= 0)
     {
         cout << "Invalid number of frames.\n";
+<<<<<<< HEAD
         return false;
     }
 
@@ -788,12 +994,21 @@ void pageReplacementMenu()
 
     int n = static_cast<int>(session.paging.references.size());
     int frames = session.paging.frames;
+=======
+        delete[] pages;
+        return;
+    }
+
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
     int choice;
 
     do
     {
+<<<<<<< HEAD
         vector<int> pages = session.paging.references;
 
+=======
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
         cout << "\n===== PAGE REPLACEMENT MENU =====\n";
         cout << "1. FIFO\n";
         cout << "2. LRU\n";
@@ -801,13 +1016,18 @@ void pageReplacementMenu()
         cout << "4. Compare All\n";
         cout << "5. Back to Main Menu\n";
         cout << "Enter choice: ";
+<<<<<<< HEAD
 
         if (!readChoice(choice))
             choice = 5;
+=======
+        cin >> choice;
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
         switch (choice)
         {
         case 1:
+<<<<<<< HEAD
         {
             FIFO fifo;
             fifo.run(pages.data(), n, frames);
@@ -837,6 +1057,22 @@ void pageReplacementMenu()
             comparison.compare(pages.data(), n, frames);
             break;
         }
+=======
+            // Call FIFO here
+            break;
+
+        case 2:
+            // Call LRU here
+            break;
+
+        case 3:
+            // Call Optimal here
+            break;
+
+        case 4:
+            // Call comparison here
+            break;
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
         case 5:
             break;
@@ -846,6 +1082,7 @@ void pageReplacementMenu()
         }
 
     } while (choice != 5);
+<<<<<<< HEAD
 }
 
 void runDeadlockDetection(const DeadlockData& data)
@@ -863,10 +1100,15 @@ void runDeadlockDetection(const DeadlockData& data)
     detector.run(data.vertices, edgeList, edges);
 
     delete[] edgeList;
+=======
+
+    delete[] pages;
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 }
 
 void deadlockMenu()
 {
+<<<<<<< HEAD
     cout << "\n===== DEADLOCK DETECTION =====\n";
 
     int source = chooseInputSource(MODULE_DEADLOCK);
@@ -883,6 +1125,13 @@ void deadlockMenu()
     int vertices;
     int edges;
 
+=======
+    int vertices;
+    int edges;
+
+    cout << "\n===== DEADLOCK DETECTION =====\n";
+
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
     cout << "Enter number of processes/vertices: ";
     cin >> vertices;
 
@@ -901,13 +1150,18 @@ void deadlockMenu()
         return;
     }
 
+<<<<<<< HEAD
     DeadlockData data;
     data.vertices = vertices;
+=======
+    int (*edgeList)[2] = new int[edges][2];
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
     cout << "\nEnter edges (source destination):\n";
 
     for (int i = 0; i < edges; i++)
     {
+<<<<<<< HEAD
         DeadlockEdge edge;
 
         cout << "Edge " << i + 1 << ": ";
@@ -928,11 +1182,24 @@ void deadlockMenu()
         session.deadlock = data;
         markModified(MODULE_DEADLOCK);
     }
+=======
+        cout << "Edge " << i + 1 << ": ";
+        cin >> edgeList[i][0] >> edgeList[i][1];
+    }
+
+    // Your DeadlockDetector call goes here.
+
+    delete[] edgeList;
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 }
 
 void fileSystemMenu()
 {
+<<<<<<< HEAD
     FileSystem& fs = session.fileSystem;
+=======
+    FileSystem fs;
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
     int choice;
 
@@ -946,9 +1213,13 @@ void fileSystemMenu()
         cout << "5. Display File System\n";
         cout << "6. Back to Main Menu\n";
         cout << "Enter choice: ";
+<<<<<<< HEAD
 
         if (!readChoice(choice))
             choice = 6;
+=======
+        cin >> choice;
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
         switch (choice)
         {
@@ -964,10 +1235,14 @@ void fileSystemMenu()
             cin >> parent;
 
             if (fs.createDirectory(name, parent))
+<<<<<<< HEAD
             {
                 markModified(MODULE_FILESYSTEM);
                 cout << "Directory created successfully.\n";
             }
+=======
+                cout << "Directory created successfully.\n";
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
             else
                 cout << "Failed to create directory.\n";
 
@@ -986,10 +1261,14 @@ void fileSystemMenu()
             cin >> parent;
 
             if (fs.createFile(name, parent))
+<<<<<<< HEAD
             {
                 markModified(MODULE_FILESYSTEM);
                 cout << "File created successfully.\n";
             }
+=======
+                cout << "File created successfully.\n";
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
             else
                 cout << "Failed to create file.\n";
 
@@ -1019,10 +1298,14 @@ void fileSystemMenu()
             cin >> name;
 
             if (fs.remove(name))
+<<<<<<< HEAD
             {
                 markModified(MODULE_FILESYSTEM);
                 cout << "Deleted successfully.\n";
             }
+=======
+                cout << "Deleted successfully.\n";
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
             else
                 cout << "Delete failed.\n";
 
@@ -1043,6 +1326,7 @@ void fileSystemMenu()
     } while (choice != 6);
 }
 
+<<<<<<< HEAD
 // Reads new disk requests and settings. Returns false on invalid input.
 bool enterDiskData()
 {
@@ -1058,11 +1342,30 @@ bool enterDiskData()
     }
 
     vector<int> requests(n);
+=======
+void diskMenu()
+{
+    int n;
+
+    cout << "\n===== DISK SCHEDULING =====\n";
+
+    cout << "Enter number of requests: ";
+    cin >> n;
+
+    if (n <= 0)
+    {
+        cout << "Invalid number of requests.\n";
+        return;
+    }
+
+    int* requests = new int[n];
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
     cout << "Enter disk requests:\n";
 
     for (int i = 0; i < n; i++)
     {
+<<<<<<< HEAD
         if (!(cin >> requests[i]))
         {
             cout << "Invalid request input.\n";
@@ -1070,6 +1373,9 @@ bool enterDiskData()
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
             return false;
         }
+=======
+        cin >> requests[i];
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
     }
 
     int head;
@@ -1085,6 +1391,7 @@ bool enterDiskData()
     cout << "Enter direction (0 = Left, 1 = Right): ";
     cin >> direction;
 
+<<<<<<< HEAD
     if (diskSize <= 0 || head < 0 || head >= diskSize)
     {
         cout << "Invalid disk size or head position. Disk size must be positive and head must be within the disk.\n";
@@ -1098,11 +1405,19 @@ bool enterDiskData()
             cout << "Invalid request position: " << requests[i] << ". Each request must be between 0 and " << diskSize - 1 << ".\n";
             return false;
         }
+=======
+    if (head < 0 || head >= diskSize)
+    {
+        cout << "Invalid head position.\n";
+        delete[] requests;
+        return;
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
     }
 
     if (direction != 0 && direction != 1)
     {
         cout << "Invalid direction.\n";
+<<<<<<< HEAD
         return false;
     }
 
@@ -1137,12 +1452,21 @@ void diskMenu()
     int head = session.disk.head;
     int diskSize = session.disk.diskSize;
     int direction = session.disk.direction;
+=======
+        delete[] requests;
+        return;
+    }
+
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
     int choice;
 
     do
     {
+<<<<<<< HEAD
         vector<int> requests = session.disk.requests;
 
+=======
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
         cout << "\n===== DISK SCHEDULING MENU =====\n";
         cout << "1. FCFS\n";
         cout << "2. SSTF\n";
@@ -1151,9 +1475,13 @@ void diskMenu()
         cout << "5. Compare All\n";
         cout << "6. Back to Main Menu\n";
         cout << "Enter choice: ";
+<<<<<<< HEAD
 
         if (!readChoice(choice))
             choice = 6;
+=======
+        cin >> choice;
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
         DiskScheduler scheduler;
 
@@ -1162,24 +1490,38 @@ void diskMenu()
         case 1:
         {
             DiskResult result =
+<<<<<<< HEAD
                 scheduler.FCFS(requests.data(), n, head);
+=======
+                scheduler.FCFS(requests, n, head);
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
             cout << "Total Head Movement: "
                  << result.totalHeadMovement << endl;
 
+<<<<<<< HEAD
             recordDiskRun("FCFS");
+=======
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
             break;
         }
 
         case 2:
         {
             DiskResult result =
+<<<<<<< HEAD
                 scheduler.SSTF(requests.data(), n, head);
+=======
+                scheduler.SSTF(requests, n, head);
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
             cout << "Total Head Movement: "
                  << result.totalHeadMovement << endl;
 
+<<<<<<< HEAD
             recordDiskRun("SSTF");
+=======
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
             break;
         }
 
@@ -1187,7 +1529,11 @@ void diskMenu()
         {
             DiskResult result =
                 scheduler.SCAN(
+<<<<<<< HEAD
                     requests.data(),
+=======
+                    requests,
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
                     n,
                     head,
                     diskSize,
@@ -1197,7 +1543,10 @@ void diskMenu()
             cout << "Total Head Movement: "
                  << result.totalHeadMovement << endl;
 
+<<<<<<< HEAD
             recordDiskRun("SCAN");
+=======
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
             break;
         }
 
@@ -1205,7 +1554,11 @@ void diskMenu()
         {
             DiskResult result =
                 scheduler.CSCAN(
+<<<<<<< HEAD
                     requests.data(),
+=======
+                    requests,
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
                     n,
                     head,
                     diskSize,
@@ -1215,7 +1568,10 @@ void diskMenu()
             cout << "Total Head Movement: "
                  << result.totalHeadMovement << endl;
 
+<<<<<<< HEAD
             recordDiskRun("C-SCAN");
+=======
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
             break;
         }
 
@@ -1224,7 +1580,11 @@ void diskMenu()
             DiskComparison comparison;
 
             comparison.compare(
+<<<<<<< HEAD
                 requests.data(),
+=======
+                requests,
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
                 n,
                 head,
                 diskSize,
@@ -1242,6 +1602,7 @@ void diskMenu()
         }
 
     } while (choice != 6);
+<<<<<<< HEAD
 }
 
 
@@ -1741,3 +2102,8 @@ bool confirmExit()
 
     return true;
 }
+=======
+
+    delete[] requests;
+}
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482

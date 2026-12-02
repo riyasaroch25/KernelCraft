@@ -1,9 +1,36 @@
 #include "Graph.h"
 #include <iostream>
+<<<<<<< HEAD
 #include <vector>
 using namespace std;
 
 Graph::Graph(int v) : vertices(v), adjacency(v, vector<int>(v, 0)) {}
+=======
+using namespace std;
+
+Graph::Graph(int v)
+{
+    vertices = v;
+
+    adjacency = new int*[vertices];
+
+    for (int i = 0; i < vertices; i++)
+    {
+        adjacency[i] = new int[vertices];
+
+        for (int j = 0; j < vertices; j++)
+            adjacency[i][j] = 0;
+    }
+}
+
+Graph::~Graph()
+{
+    for (int i = 0; i < vertices; i++)
+        delete[] adjacency[i];
+
+    delete[] adjacency;
+}
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
 void Graph::addEdge(int source, int destination)
 {
@@ -34,7 +61,11 @@ void Graph::display()
         cout << endl;
     }
 }
+<<<<<<< HEAD
 bool Graph::dfs(int vertex, vector<bool>& visited, vector<bool>& recursionStack)
+=======
+bool Graph::dfs(int vertex, bool visited[], bool recursionStack[])
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 {
     visited[vertex] = true;
     recursionStack[vertex] = true;
@@ -62,8 +93,13 @@ bool Graph::dfs(int vertex, vector<bool>& visited, vector<bool>& recursionStack)
 
 bool Graph::hasCycle()
 {
+<<<<<<< HEAD
     vector<bool> visited(vertices, false);
     vector<bool> recursionStack(vertices, false);
+=======
+    bool visited[vertices] = {false};
+    bool recursionStack[vertices] = {false};
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
     for (int i = 0; i < vertices; i++)
     {

@@ -1,12 +1,17 @@
 #include "FCFS.h"
+<<<<<<< HEAD
 #include <algorithm>
 #include <iostream>
 #include <vector>
+=======
+#include <iostream>
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
 using namespace std;
 
 SchedulingResult FCFS::run(Process processes[], int n)
 {
+<<<<<<< HEAD
     cout << "\n===== FCFS SCHEDULING =====\n";
 
     if (n <= 0 || processes == nullptr)
@@ -41,16 +46,41 @@ SchedulingResult FCFS::run(Process processes[], int n)
     float totalTAT = 0.0f;
 
     cout << "\nProcess Execution (ordered by arrival time):\n";
+=======
+    Queue q;
+
+    // Add processes to queue
+    for (int i = 0; i < n; i++)
+    {
+        q.enqueue(processes[i]);
+    }
+
+    int currentTime = 0;
+    float totalWT = 0;
+    float totalTAT = 0;
+
+    cout << "\n===== FCFS SCHEDULING =====\n";
+
+    cout << "\nProcess Execution:\n";
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
     while (!q.isEmpty())
     {
         Process p = q.dequeue();
 
+<<<<<<< HEAD
         // CPU remains idle until the next process arrives.
+=======
+        // CPU remains idle until process arrives
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
         if (currentTime < p.arrivalTime)
             currentTime = p.arrivalTime;
 
         int startTime = currentTime;
+<<<<<<< HEAD
+=======
+
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
         currentTime += p.burstTime;
 
         int completionTime = currentTime;
@@ -60,6 +90,7 @@ SchedulingResult FCFS::run(Process processes[], int n)
         totalWT += waitingTime;
         totalTAT += turnaroundTime;
 
+<<<<<<< HEAD
         cout << p.name << " (PID " << p.pid << "): "
              << startTime << " -> " << completionTime << endl;
     }
@@ -72,3 +103,18 @@ SchedulingResult FCFS::run(Process processes[], int n)
 
     return {averageWT, averageTAT};
 }
+=======
+        cout << p.name << " : "
+             << startTime << " -> "
+             << completionTime << endl;
+    }
+
+    cout << "\nAverage Waiting Time: "
+         << totalWT / n << endl;
+
+    cout << "Average Turnaround Time: "
+         << totalTAT / n << endl;
+
+    return {totalWT / n, totalTAT / n};
+}
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482

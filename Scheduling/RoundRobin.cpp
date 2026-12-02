@@ -1,7 +1,10 @@
 #include "RoundRobin.h"
 #include "CircularQueue.h"
 #include <iostream>
+<<<<<<< HEAD
 #include <vector>
+=======
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 using namespace std;
 
 SchedulingResult RoundRobin::run(Process processes[], int n, int quantum)
@@ -12,6 +15,7 @@ SchedulingResult RoundRobin::run(Process processes[], int n, int quantum)
         return {0, 0};
     }
 
+<<<<<<< HEAD
     vector<int> remainingTime(n);
 
     for (int i = 0; i < n; i++)
@@ -26,12 +30,21 @@ SchedulingResult RoundRobin::run(Process processes[], int n, int quantum)
     }
 
     vector<bool> added(n, false);
+=======
+    int remainingTime[n];
+
+    for (int i = 0; i < n; i++)
+        remainingTime[i] = processes[i].burstTime;
+
+    bool added[n] = {false};
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
     CircularQueue q;
 
     int currentTime = 0;
     int completed = 0;
 
+<<<<<<< HEAD
     vector<int> completionTime(n, 0);
     vector<int> waitingTime(n, 0);
     vector<int> turnaroundTime(n, 0);
@@ -43,6 +56,18 @@ SchedulingResult RoundRobin::run(Process processes[], int n, int quantum)
         int endTime;
     };
     vector<ExecutionStep> executionHistory;
+=======
+    int completionTime[n] = {0};
+    int waitingTime[n] = {0};
+    int turnaroundTime[n] = {0};
+
+
+    string executionProcess[100];
+    int executionStart[100];
+    int executionEnd[100];
+
+    int executionCount = 0;
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
     cout << "\n===== ROUND ROBIN SCHEDULING =====\n";
     cout << "Time Quantum: " << quantum << endl;
@@ -83,12 +108,15 @@ SchedulingResult RoundRobin::run(Process processes[], int n, int quantum)
             }
         }
 
+<<<<<<< HEAD
         if (index == -1)
         {
             cout << "Internal scheduling error: process was not found.\n";
             return {0, 0};
         }
 
+=======
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
         int startTime = currentTime;
 
         int executionTime;
@@ -101,7 +129,15 @@ SchedulingResult RoundRobin::run(Process processes[], int n, int quantum)
         currentTime += executionTime;
         remainingTime[index] -= executionTime;
 
+<<<<<<< HEAD
         executionHistory.push_back({p.name, startTime, currentTime});
+=======
+        executionProcess[executionCount] = p.name;
+        executionStart[executionCount] = startTime;
+        executionEnd[executionCount] = currentTime;
+
+        executionCount++;
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
 
         cout << p.name << " : "
             << startTime << " -> "
@@ -139,18 +175,32 @@ SchedulingResult RoundRobin::run(Process processes[], int n, int quantum)
 
     cout << "\n===== GANTT CHART =====\n\n";
 
+<<<<<<< HEAD
     for (const ExecutionStep& step : executionHistory)
     {
         cout << "| " << step.processName << " ";
+=======
+    for (int i = 0; i < executionCount; i++)
+    {
+        cout << "| " << executionProcess[i] << " ";
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
     }
 
     cout << "|\n";
 
+<<<<<<< HEAD
     cout << executionHistory.front().startTime;
 
     for (const ExecutionStep& step : executionHistory)
     {
         cout << "    " << step.endTime;
+=======
+    cout << executionStart[0];
+
+    for (int i = 0; i < executionCount; i++)
+    {
+        cout << "    " << executionEnd[i];
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
     }
 
     cout << "\n";

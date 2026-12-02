@@ -15,6 +15,7 @@ env/
 *.log
 
 .DS_Store
+<<<<<<< HEAD
 Thumbs.db
 # Build outputs
 build/
@@ -25,3 +26,6 @@ KernelCraft.exe
 
 # Saved user data from the Data Persistence menu
 storage/
+=======
+Thumbs.db
+>>>>>>> 6a8c15fa5b11345c3474bcac94898bb48b159482
