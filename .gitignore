@@ -1,0 +1,27 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+.venv/
+venv/
+env/
+
+.env
+
+.vscode/
+.idea/
+
+*.log
+
+.DS_Store
+Thumbs.db
+# Build outputs
+build/
+cmake-build-*/
+KernelCraft
+KernelCraft.exe
+*_test
+
+# Saved user data from the Data Persistence menu
+storage/

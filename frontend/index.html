@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+
+    <title>KernelCraft | OS Simulator</title>
+
+    <!-- Apply the saved theme before styles paint so a light-theme reload doesn't flash dark. -->
+    <script>
+        try { if (localStorage.getItem('kernelcraft-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) { /* storage blocked */ }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <button class="brand" type="button" data-open="dashboard" aria-label="KernelCraft dashboard">
+                <span class="brand-mark" aria-hidden="true">K</span>
+                <span class="brand-text">
+                    <span class="brand-name">KernelCraft</span>
+                    <span class="label">OS Simulator</span>
+                </span>
+            </button>
+
+            <nav class="nav" aria-label="Modules">
+
+                <span class="label nav-heading">Overview</span>
+
+                <button class="nav-item is-active" type="button" data-page="dashboard">
+                    <i data-icon="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </button>
+
+                <span class="label nav-heading">Modules</span>
+
+                <button class="nav-item" type="button" data-page="process">
+                    <i data-icon="activity"></i>
+                    <span>Process Management</span>
+                    <span class="nav-no">01</span>
+                </button>
+
+                <button class="nav-item" type="button" data-page="cpu">
+                    <i data-icon="cpu"></i>
+                    <span>CPU Scheduling</span>
+                    <span class="nav-no">02</span>
+                </button>
+
+                <button class="nav-item" type="button" data-page="memory">
+                    <i data-icon="memory-stick"></i>
+                    <span>Memory Management</span>
+                    <span class="nav-no">03</span>
+                </button>
+
+                <button class="nav-item" type="button" data-page="paging">
+                    <i data-icon="replace"></i>
+                    <span>Page Replacement</span>
+                    <span class="nav-no">04</span>
+                </button>
+
+                <button class="nav-item" type="button" data-page="deadlock">
+                    <i data-icon="network"></i>
+                    <span>Deadlock Detection</span>
+                    <span class="nav-no">05</span>
+                </button>
+
+                <button class="nav-item" type="button" data-page="filesystem">
+                    <i data-icon="folder-tree"></i>
+                    <span>File System</span>
+                    <span class="nav-no">06</span>
+                </button>
+
+                <button class="nav-item" type="button" data-page="disk">
+                    <i data-icon="hard-drive"></i>
+                    <span>Disk Scheduling</span>
+                    <span class="nav-no">07</span>
+                </button>
+
+                <button class="nav-item" type="button" data-page="stack">
+                    <i data-icon="layers"></i>
+                    <span>Stack</span>
+                    <span class="nav-no">08</span>
+                </button>
+
+                <span class="label nav-heading">Data</span>
+
+                <button class="nav-item" type="button" data-page="persistence">
+                    <i data-icon="database"></i>
+                    <span>Data Persistence</span>
+                    <span class="nav-no">09</span>
+                </button>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="label">Browser simulation</span>
+                <p>Runs entirely in this tab. State resets on reload.</p>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main">
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+
+                <div class="breadcrumb label">
+                    <span>System</span> / <span id="currentPage">Dashboard</span>
+                </div>
+
+                <div class="topbar-actions">
+                    <div class="status-pill" id="statusPill">
+                        <span class="mini-wave" id="statusWave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                        <span class="label" id="statusText" aria-live="polite">Simulation ready</span>
+                    </div>
+
+                    <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Light theme" title="Switch to light theme">
+                        <i data-icon="moon" class="track-icon"></i>
+                        <i data-icon="sun" class="track-icon"></i>
+                        <span class="theme-knob" id="themeKnob"></span>
+                    </button>
+                </div>
+
+            </header>
+
+
+            <!-- DASHBOARD -->
+            <section class="page is-active" id="dashboard" aria-labelledby="dashboardTitle">
+
+                <div class="hero">
+
+                    <div class="hero-copy">
+                        <span class="label">Data structure driven · 08 modules</span>
+
+                        <h1 class="t-hero" id="dashboardTitle">Operating System Simulator</h1>
+
+                        <p class="lede">
+                            Explore process management, CPU scheduling, memory allocation,
+                            deadlocks, file systems and disk scheduling through interactive
+                            simulations, then play each run back one step at a time.
+                        </p>
+
+                        <div class="actions">
+                            <button class="btn btn-primary" type="button" data-open="cpu">
+                                Launch CPU simulator
+                                <i data-icon="arrow-right"></i>
+                            </button>
+                            <button class="btn btn-secondary" type="button" data-open="process">
+                                Add processes
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card boot-log">
+                        <div class="card-head">
+                            <span class="label">kernelcraft.exe</span>
+                            <span class="label">Boot log</span>
+                        </div>
+
+                        <ol class="log mono">
+                            <li><span class="log-ok">OK</span> Kernel initialized</li>
+                            <li><span class="log-ok">OK</span> Process manager loaded</li>
+                            <li><span class="log-ok">OK</span> Scheduler loaded</li>
+                            <li><span class="log-ok">OK</span> Memory manager loaded</li>
+                            <li><span class="log-ok">OK</span> File system loaded</li>
+                            <li><span>&gt;</span> Waiting for simulation</li>
+                        </ol>
+                    </div>
+
+                </div>
+
+
+                <!-- MODULE INDEX -->
+                <div>
+                    <div class="section-head">
+                        <div>
+                            <span class="label">System modules</span>
+                            <h2 class="t-h2">Simulation modules</h2>
+                        </div>
+                    </div>
+
+                    <div class="card tracklist">
+
+                        <button class="track" type="button" data-open="process">
+                            <span class="mono track-no">01</span>
+                            <i data-icon="activity"></i>
+                            <span class="track-title">
+                                <strong>Process Management</strong>
+                                <small>Linked-list based process control and state management.</small>
+                            </span>
+                            <span class="tag">Linked list</span>
+                            <i data-icon="chevron-right"></i>
+                        </button>
+
+                        <button class="track" type="button" data-open="cpu">
+                            <span class="mono track-no">02</span>
+                            <i data-icon="cpu"></i>
+                            <span class="track-title">
+                                <strong>CPU Scheduling</strong>
+                                <small>FCFS, SJF, Priority and Round Robin scheduling.</small>
+                            </span>
+                            <span class="tag">Queue</span>
+                            <i data-icon="chevron-right"></i>
+                        </button>
+
+                        <button class="track" type="button" data-open="memory">
+                            <span class="mono track-no">03</span>
+                            <i data-icon="memory-stick"></i>
+                            <span class="track-title">
+                                <strong>Memory Management</strong>
+                                <small>First Fit, Best Fit and Worst Fit allocation.</small>
+                            </span>
+                            <span class="tag">Array</span>
+                            <i data-icon="chevron-right"></i>
+                        </button>
+
+                        <button class="track" type="button" data-open="paging">
+                            <span class="mono track-no">04</span>
+                            <i data-icon="replace"></i>
+                            <span class="track-title">
+                                <strong>Page Replacement</strong>
+                                <small>FIFO, LRU and Optimal page replacement.</small>
+                            </span>
+                            <span class="tag">Queue + map</span>
+                            <i data-icon="chevron-right"></i>
+                        </button>
+
+                        <button class="track" type="button" data-open="deadlock">
+                            <span class="mono track-no">05</span>
+                            <i data-icon="network"></i>
+                            <span class="track-title">
+                                <strong>Deadlock Detection</strong>
+                                <small>Graph-based cycle detection using DFS.</small>
+                            </span>
+                            <span class="tag">Graph</span>
+                            <i data-icon="chevron-right"></i>
+                        </button>
+
+                        <button class="track" type="button" data-open="filesystem">
+                            <span class="mono track-no">06</span>
+                            <i data-icon="folder-tree"></i>
+                            <span class="track-title">
+                                <strong>File System</strong>
+                                <small>Tree-based file and directory management.</small>
+                            </span>
+                            <span class="tag">Tree</span>
+                            <i data-icon="chevron-right"></i>
+                        </button>
+
+                        <button class="track" type="button" data-open="disk">
+                            <span class="mono track-no">07</span>
+                            <i data-icon="hard-drive"></i>
+                            <span class="track-title">
+                                <strong>Disk Scheduling</strong>
+                                <small>FCFS, SSTF, SCAN and C-SCAN algorithms.</small>
+                            </span>
+                            <span class="tag">Sorting</span>
+                            <i data-icon="chevron-right"></i>
+                        </button>
+
+                        <button class="track" type="button" data-open="stack">
+                            <span class="mono track-no">08</span>
+                            <i data-icon="layers"></i>
+                            <span class="track-title">
+                                <strong>Stack</strong>
+                                <small>Manual array-based stack visualization.</small>
+                            </span>
+                            <span class="tag">Stack</span>
+                            <i data-icon="chevron-right"></i>
+                        </button>
+
+                        <button class="track" type="button" data-open="persistence">
+                            <span class="mono track-no">09</span>
+                            <i data-icon="database"></i>
+                            <span class="track-title">
+                                <strong>Data Persistence</strong>
+                                <small>Save, load, view and clear module data; exchange .kcd files with the console app.</small>
+                            </span>
+                            <span class="tag">Storage</span>
+                            <i data-icon="chevron-right"></i>
+                        </button>
+
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- PROCESS PAGE -->
+            <section class="page" id="process" aria-labelledby="processTitle">
+
+                <header class="page-head">
+                    <span class="label">Module 01 · Linked list</span>
+                    <h1 class="t-h1" id="processTitle">Process Management</h1>
+                    <p class="lede">Create and remove processes. The same list feeds the CPU scheduler.</p>
+                </header>
+
+                <form class="card" id="processForm" novalidate>
+
+                    <div class="card-head">
+                        <div>
+                            <span class="label">Process control</span>
+                            <h2 class="t-h2">New process</h2>
+                        </div>
+                        <button class="btn btn-outline" type="button" data-action="load-sample">
+                            <i data-icon="list-plus"></i>
+                            Load sample set
+                        </button>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="pid">Process ID</label>
+                                <input class="input" id="pid" type="number" min="0" step="1" inputmode="numeric" placeholder="1">
+                            </div>
+                            <div class="field">
+                                <label for="pname">Name</label>
+                                <input class="input" id="pname" type="text" placeholder="init" autocomplete="off">
+                            </div>
+                            <div class="field">
+                                <label for="arrival">Arrival time</label>
+                                <input class="input" id="arrival" type="number" min="0" inputmode="numeric" placeholder="0">
+                            </div>
+                            <div class="field">
+                                <label for="burst">Burst time</label>
+                                <input class="input" id="burst" type="number" min="1" inputmode="numeric" placeholder="5">
+                            </div>
+                            <div class="field">
+                                <label for="priority">Priority</label>
+                                <input class="input" id="priority" type="number" min="0" inputmode="numeric" placeholder="1">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="btn btn-primary" type="submit">
+                                <i data-icon="plus"></i>
+                                Add process
+                            </button>
+                        </div>
+                    </div>
+
+                </form>
+
+
+                <div class="card">
+
+                    <div class="card-head">
+                        <div>
+                            <span class="label" id="processCount">0 processes</span>
+                            <h2 class="t-h2">Process table</h2>
+                        </div>
+                        <button class="btn btn-ghost" type="button" data-open="cpu">
+                            Schedule these
+                            <i data-icon="arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>PID</th>
+                                    <th>Name</th>
+                                    <th>Arrival</th>
+                                    <th>Burst</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th class="end">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="processTable"></tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CPU PAGE -->
+            <section class="page" id="cpu" aria-labelledby="cpuTitle">
+
+                <header class="page-head">
+                    <span class="label">Module 02 · Queue + sorting</span>
+                    <h1 class="t-h1" id="cpuTitle">CPU Scheduling</h1>
+                    <p class="lede">Compare scheduling algorithms using the same process input.</p>
+                </header>
+
+                <form class="card" id="cpuForm" novalidate>
+
+                    <div class="card-head">
+                        <div>
+                            <span class="label" id="cpuProcessCount">0 processes loaded</span>
+                            <h2 class="t-h2">Configuration</h2>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="tabs" id="cpuTabs" role="tablist" aria-label="Scheduling algorithm">
+                            <button class="tab" type="button" role="tab" aria-selected="true" data-value="FCFS">FCFS</button>
+                            <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-value="SJF">SJF</button>
+                            <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-value="Priority">Priority</button>
+                            <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-value="RR">Round Robin</button>
+                        </div>
+
+                        <div class="form-grid" id="quantumField" hidden>
+                            <div class="field">
+                                <label for="quantum">Time quantum</label>
+                                <input class="input" id="quantum" type="number" value="2" min="1" step="1" inputmode="numeric">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="btn btn-primary" type="submit">Run simulation</button>
+                            <button class="btn btn-secondary" type="button" data-action="compare">
+                                <i data-icon="git-compare"></i>
+                                Compare all
+                            </button>
+                            <button class="btn btn-ghost push" type="button" data-open="process">Edit processes</button>
+                        </div>
+                    </div>
+
+                </form>
+
+                <div class="card" data-empty="cpu">
+                    <div class="empty">
+                        <i data-icon="cpu"></i>
+                        <p id="cpuEmptyText">Run a scheduling algorithm to draw the Gantt chart.</p>
+                        <div class="actions" id="cpuEmptyActions">
+                            <button class="btn btn-secondary" type="button" data-action="load-sample">Load sample set</button>
+                            <button class="btn btn-ghost" type="button" data-open="process">Add processes</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats" data-results="cpu" hidden>
+                    <div class="card card-compact stat">
+                        <span class="label">Average waiting time</span>
+                        <strong id="avgWT">--</strong>
+                    </div>
+                    <div class="card card-compact stat">
+                        <span class="label">Average turnaround</span>
+                        <strong id="avgTAT">--</strong>
+                    </div>
+                    <div class="card card-compact stat">
+                        <span class="label">Makespan</span>
+                        <strong id="makespan">--</strong>
+                    </div>
+                    <div class="card card-compact stat">
+                        <span class="label">Processes</span>
+                        <strong id="cpuProcesses">0</strong>
+                    </div>
+                </div>
+
+                <div class="card" data-results="cpu" hidden>
+                    <div class="card-head">
+                        <div>
+                            <span class="label" id="cpuAlgorithmLabel">Execution</span>
+                            <h2 class="t-h2">Gantt chart</h2>
+                        </div>
+                    </div>
+                    <div class="player" id="cpuPlayer"></div>
+                    <div class="gantt" id="gantt"></div>
+                </div>
+
+                <div class="card" data-results="cpu" hidden>
+                    <div class="card-head">
+                        <div>
+                            <span class="label">Per process</span>
+                            <h2 class="t-h2">Scheduling metrics</h2>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>PID</th>
+                                    <th>Name</th>
+                                    <th>Arrival</th>
+                                    <th>Burst</th>
+                                    <th>Completion</th>
+                                    <th>Turnaround</th>
+                                    <th>Waiting</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cpuTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card" id="compareCard" hidden>
+                    <div class="card-head">
+                        <div>
+                            <span class="label">Same input, four algorithms</span>
+                            <h2 class="t-h2">Comparison</h2>
+                        </div>
+                        <span class="label">Select a row to run it</span>
+                    </div>
+                    <div class="compare" id="compareOutput"></div>
+                </div>
+
+            </section>
+
+
+            <!-- MEMORY -->
+            <section class="page" id="memory" aria-labelledby="memoryTitle">
+
+                <header class="page-head">
+                    <span class="label">Module 03 · Array + searching</span>
+                    <h1 class="t-h1" id="memoryTitle">Memory Management</h1>
+                    <p class="lede">Visualize First Fit, Best Fit and Worst Fit allocation.</p>
+                </header>
+
+                <form class="card" id="memoryForm" novalidate>
+
+                    <div class="card-head">
+                        <div>
+                            <span class="label">Contiguous allocation</span>
+                            <h2 class="t-h2">Configuration</h2>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="tabs" id="memoryTabs" role="tablist" aria-label="Allocation strategy">
+                            <button class="tab" type="button" role="tab" aria-selected="true" data-value="First Fit">First Fit</button>
+                            <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-value="Best Fit">Best Fit</button>
+                            <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-value="Worst Fit">Worst Fit</button>
+                        </div>
+
+                        <div class="form-grid is-wide">
+                            <div class="field">
+                                <label for="memoryBlocks">Block sizes</label>
+                                <input class="input" id="memoryBlocks" value="100, 500, 200, 300, 600" placeholder="100, 500, 200, 300">
+                            </div>
+                            <div class="field">
+                                <label for="memoryProcesses">Process sizes</label>
+                                <input class="input" id="memoryProcesses" value="212, 417, 112, 426" placeholder="212, 417, 112">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="btn btn-primary" type="submit">Allocate</button>
+                        </div>
+                    </div>
+
+                </form>
+
+                <div class="card" data-empty="memory">
+                    <div class="empty">
+                        <i data-icon="memory-stick"></i>
+                        <p>Configure memory blocks and process sizes, then allocate to see the block map.</p>
+                    </div>
+                </div>
+
+                <div class="stats" data-results="memory" hidden>
+                    <div class="card card-compact stat">
+                        <span class="label">Allocated</span>
+                        <strong id="memAllocated">--</strong>
+                    </div>
+                    <div class="card card-compact stat">
+                        <span class="label">Utilization</span>
+                        <strong id="memUtilization">--</strong>
+                    </div>
+                    <div class="card card-compact stat">
+                        <span class="label">Free memory</span>
+                        <strong id="memFree">--</strong>
+                    </div>
+                </div>
+
+                <div class="card" data-results="memory" hidden>
+                    <div class="card-head">
+                        <div>
+                            <span class="label" id="memoryAlgorithmLabel">First Fit</span>
+                            <h2 class="t-h2">Block map</h2>
+                        </div>
+                    </div>
+                    <div class="block-map" id="memoryMap"></div>
+                </div>
+
+                <div class="card" data-results="memory" hidden>
+                    <div class="card-head">
+                        <div>
+                            <span class="label">Per process</span>
+                            <h2 class="t-h2">Allocation table</h2>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Process</th>
+                                    <th>Size</th>
+                                    <th>Block</th>
+                                    <th>Block size</th>
+                                    <th>Remaining in block</th>
+                                </tr>
+                            </thead>
+                            <tbody id="memoryTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- PAGE REPLACEMENT -->
+            <section class="page" id="paging" aria-labelledby="pagingTitle">
+
+                <header class="page-head">
+                    <span class="label">Module 04 · Queue + hash map</span>
+                    <h1 class="t-h1" id="pagingTitle">Page Replacement</h1>
+                    <p class="lede">Simulate FIFO, LRU and Optimal page replacement.</p>
+                </header>
+
+                <form class="card" id="pagingForm" novalidate>
+
+                    <div class="card-head">
+                        <div>
+                            <span class="label">Virtual memory</span>
+                            <h2 class="t-h2">Configuration</h2>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="tabs" id="pagingTabs" role="tablist" aria-label="Replacement policy">
+                            <button class="tab" type="button" role="tab" aria-selected="true" data-value="FIFO">FIFO</button>
+                            <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-value="LRU">LRU</button>
+                            <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-value="Optimal">Optimal</button>
+                        </div>
+
+                        <div class="form-grid is-wide">
+                            <div class="field">
+                                <label for="pageReference">Reference string</label>
+                                <input class="input" id="pageReference" value="7 0 1 2 0 3 0 4 2 3 0 3 2" placeholder="1 2 3 1 4 5">
+                            </div>
+                            <div class="field">
+                                <label for="frameCount">Frames</label>
+                                <input class="input" id="frameCount" type="number" value="3" min="1" step="1" inputmode="numeric">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="btn btn-primary" type="submit">Simulate</button>
+                        </div>
+                    </div>
+
+                </form>
+
+                <div class="card" data-empty="paging">
+                    <div class="empty">
+                        <i data-icon="replace"></i>
+                        <p>Enter a reference string and frame count to begin.</p>
+                    </div>
+                </div>
+
+                <div class="stats" data-results="paging" hidden>
+                    <div class="card card-compact stat">
+                        <span class="label">Page faults</span>
+                        <strong id="pageFaults">--</strong>
+                    </div>
+                    <div class="card card-compact stat">
+                        <span class="label">Hits</span>
+                        <strong id="pageHits">--</strong>
+                    </div>
+                    <div class="card card-compact stat">
+                        <span class="label">Hit ratio</span>
+                        <strong id="pageRatio">--</strong>
+                    </div>
+                </div>
+
+                <div class="card" data-results="paging" hidden>
+                    <div class="card-head">
+                        <div>
+                            <span class="label" id="pagingAlgorithmLabel">FIFO</span>
+                            <h2 class="t-h2">Frame visualization</h2>
+                        </div>
+                    </div>
+                    <div class="player" id="pagingPlayer"></div>
+                    <div class="matrix-wrap" id="pageOutput"></div>
+                </div>
+
+            </section>
+
+
+            <!-- DEADLOCK -->
+            <section class="page" id="deadlock" aria-labelledby="deadlockTitle">
+
+                <header class="page-head">
+                    <span class="label">Module 05 · Graph + DFS</span>
+                    <h1 class="t-h1" id="deadlockTitle">Deadlock Detection</h1>
+                    <p class="lede">Graph-based cycle detection using DFS. A directed cycle signals a possible deadlock.</p>
+                </header>
+
+                <form class="card" id="deadlockForm" novalidate>
+
+                    <div class="card-head">
+                        <div>
+                            <span class="label">Wait-for graph</span>
+                            <h2 class="t-h2">Configuration</h2>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="form-grid is-wide">
+                            <div class="field">
+                                <label for="graphVertices">Number of vertices</label>
+                                <input class="input" id="graphVertices" type="number" value="4" min="1" step="1" inputmode="numeric">
+                            </div>
+                            <div class="field">
+                                <label for="graphEdges">Edges</label>
+                                <input class="input" id="graphEdges" value="0-1, 1-2, 2-0, 2-3" placeholder="0-1, 1-2, 2-0">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="btn btn-primary" type="submit">Detect cycle</button>
+                        </div>
+                    </div>
+
+                </form>
+
+                <div class="card" data-empty="deadlock">
+                    <div class="empty">
+                        <i data-icon="network"></i>
+                        <p>Enter graph data to detect deadlocks.</p>
+                    </div>
+                </div>
+
+                <div class="card" data-results="deadlock" hidden>
+                    <div class="card-head">
+                        <div>
+                            <span class="label" id="graphSummary">Graph</span>
+                            <h2 class="t-h2">Detection result</h2>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="deadlockOutput"></div>
+                        <div class="chart" id="graphChart"></div>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- FILE SYSTEM -->
+            <section class="page" id="filesystem" aria-labelledby="filesystemTitle">
+
+                <header class="page-head">
+                    <span class="label">Module 06 · N-ary tree</span>
+                    <h1 class="t-h1" id="filesystemTitle">File System</h1>
+                    <p class="lede">Tree-based directory and file management. Select a folder in the tree to create inside it.</p>
+                </header>
+
+                <form class="card" id="fsForm" novalidate>
+
+                    <div class="card-head">
+                        <div>
+                            <span class="label">Directory tree</span>
+                            <h2 class="t-h2">New item</h2>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="fsName">Name</label>
+                                <input class="input" id="fsName" placeholder="docs" autocomplete="off">
+                            </div>
+                            <div class="field">
+                                <label for="fsParent">Parent directory</label>
+                                <select class="input" id="fsParent"></select>
+                            </div>
+                            <div class="field">
+                                <label for="fsType">Type</label>
+                                <select class="input" id="fsType">
+                                    <option value="directory">Directory</option>
+                                    <option value="file">File</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="btn btn-primary" type="submit">
+                                <i data-icon="plus"></i>
+                                Create
+                            </button>
+                        </div>
+                    </div>
+
+                </form>
+
+                <div class="card">
+                    <div class="card-head">
+                        <div>
+                            <span class="label" id="fsCount">0 directories · 0 files</span>
+                            <h2 class="t-h2">File system tree</h2>
+                        </div>
+                    </div>
+                    <div class="tree" id="filesystemTree"></div>
+                </div>
+
+            </section>
+
+
+            <!-- DISK -->
+            <section class="page" id="disk" aria-labelledby="diskTitle">
+
+                <header class="page-head">
+                    <span class="label">Module 07 · Sorting + searching</span>
+                    <h1 class="t-h1" id="diskTitle">Disk Scheduling</h1>
+                    <p class="lede">Visualize disk head movement. SCAN and C-SCAN sweep toward the high end of the disk first.</p>
+                </header>
+
+                <form class="card" id="diskForm" novalidate>
+
+                    <div class="card-head">
+                        <div>
+                            <span class="label">Head movement</span>
+                            <h2 class="t-h2">Configuration</h2>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="tabs" id="diskTabs" role="tablist" aria-label="Disk scheduling algorithm">
+                            <button class="tab" type="button" role="tab" aria-selected="true" data-value="FCFS">FCFS</button>
+                            <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-value="SSTF">SSTF</button>
+                            <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-value="SCAN">SCAN</button>
+                            <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-value="C-SCAN">C-SCAN</button>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="diskRequests">Requests</label>
+                                <input class="input" id="diskRequests" value="82 170 43 140 24 16 190" placeholder="82 170 43 140 24">
+                            </div>
+                            <div class="field">
+                                <label for="diskHead">Initial head</label>
+                                <input class="input" id="diskHead" type="number" value="50" min="0" step="1" inputmode="numeric">
+                            </div>
+                            <div class="field">
+                                <label for="diskSize">Disk size</label>
+                                <input class="input" id="diskSize" type="number" value="200" min="2" step="1" inputmode="numeric">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="btn btn-primary" type="submit">Run simulation</button>
+                        </div>
+                    </div>
+
+                </form>
+
+                <div class="card" data-empty="disk">
+                    <div class="empty">
+                        <i data-icon="hard-drive"></i>
+                        <p>Run disk scheduling to visualize head movement.</p>
+                    </div>
+                </div>
+
+                <div class="stats" data-results="disk" hidden>
+                    <div class="card card-compact stat">
+                        <span class="label">Total head movement</span>
+                        <strong id="headMovement">--</strong>
+                    </div>
+                    <div class="card card-compact stat">
+                        <span class="label">Average seek</span>
+                        <strong id="avgSeek">--</strong>
+                    </div>
+                    <div class="card card-compact stat">
+                        <span class="label">Requests</span>
+                        <strong id="diskRequestCount">--</strong>
+                    </div>
+                </div>
+
+                <div class="card" data-results="disk" hidden>
+                    <div class="card-head">
+                        <div>
+                            <span class="label" id="diskAlgorithmLabel">FCFS</span>
+                            <h2 class="t-h2">Head movement</h2>
+                        </div>
+                    </div>
+                    <div class="player" id="diskPlayer"></div>
+                    <div class="chart" id="diskTrack"></div>
+                    <div class="sequence mono" id="diskSequence"></div>
+                </div>
+
+            </section>
+
+
+            <!-- STACK -->
+            <section class="page" id="stack" aria-labelledby="stackTitle">
+
+                <header class="page-head">
+                    <span class="label">Utility data structure</span>
+                    <h1 class="t-h1" id="stackTitle">Stack</h1>
+                    <p class="lede">Array-based LIFO stack with a capacity of 100.</p>
+                </header>
+
+                <form class="card" id="stackForm" novalidate>
+
+                    <div class="card-head">
+                        <div>
+                            <span class="label">LIFO</span>
+                            <h2 class="t-h2">Operations</h2>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="stackValue">Value</label>
+                                <input class="input" id="stackValue" type="number" inputmode="numeric" placeholder="42">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="btn btn-primary" type="submit">
+                                <i data-icon="arrow-down-to-line"></i>
+                                Push
+                            </button>
+                            <button class="btn btn-secondary" type="button" data-action="pop">
+                                <i data-icon="arrow-up-from-line"></i>
+                                Pop
+                            </button>
+                        </div>
+                    </div>
+
+                </form>
+
+                <div class="card">
+                    <div class="card-head">
+                        <div>
+                            <span class="label" id="stackSize">0 / 100</span>
+                            <h2 class="t-h2">Stack contents</h2>
+                        </div>
+                    </div>
+                    <div id="stackOutput"></div>
+                </div>
+
+            </section>
+
+
+            <!-- DATA PERSISTENCE -->
+            <section class="page" id="persistence" aria-labelledby="persistenceTitle">
+
+                <header class="page-head">
+                    <span class="label">Utility · Save &amp; load</span>
+                    <h1 class="t-h1" id="persistenceTitle">Data Persistence</h1>
+                    <p class="lede">
+                        <strong>Active</strong> data is what this tab is working with now and is lost on reload.
+                        <strong>Saved</strong> data lives in this browser until you clear it. Export a .kcd file to
+                        move saved data to the console app, or import one the console exported.
+                    </p>
+                </header>
+
+                <div class="notice is-error" id="storageNotice" hidden>
+                    <i data-icon="circle-alert"></i>
+                    <div>
+                        <strong>Browser storage is unavailable</strong>
+                        <p>This browser is blocking site storage (private browsing or blocked site data), so data can't be saved here. You can still import a .kcd file to view it.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <div>
+                            <span class="label" id="persistSummary">0 active · 0 saved</span>
+                            <h2 class="t-h2">Modules</h2>
+                        </div>
+                        <div class="form-actions">
+                            <button class="btn btn-primary" type="button" id="saveAllButton" data-action="persist-save-all">
+                                <i data-icon="save"></i>
+                                Save all
+                            </button>
+                            <button class="btn btn-secondary" type="button" id="loadAllButton" data-action="persist-load-all">
+                                <i data-icon="folder-open"></i>
+                                Load all
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="table persist-table">
+                            <thead>
+                                <tr>
+                                    <th>Module</th>
+                                    <th>Active (this tab)</th>
+                                    <th>Saved (this browser)</th>
+                                    <th>Last saved</th>
+                                    <th class="end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="persistTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <div>
+                            <span class="label">.kcd files · same format as the console app</span>
+                            <h2 class="t-h2">Files &amp; storage</h2>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-outline" type="button" id="exportButton" data-action="persist-export">
+                            <i data-icon="download"></i>
+                            Export saved data
+                        </button>
+                        <button class="btn btn-outline" type="button" id="importButton" data-action="persist-import">
+                            <i data-icon="upload"></i>
+                            Import .kcd file
+                        </button>
+                        <button class="btn btn-ghost push" type="button" id="clearAllButton" data-action="persist-clear-all">
+                            <i data-icon="trash-2"></i>
+                            Clear all saved data
+                        </button>
+                        <input type="file" id="importFile" accept=".kcd,text/plain" hidden>
+                    </div>
+                </div>
+
+                <div class="card" id="savedViewCard">
+                    <div class="card-head">
+                        <div>
+                            <span class="label" id="viewLabel">Process Management</span>
+                            <h2 class="t-h2">Saved records</h2>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="tabs" id="viewTabs" role="tablist" aria-label="Saved module"></div>
+                        <div id="savedView"></div>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <dialog class="dialog" id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+        <form class="dialog-body" id="confirmForm">
+            <span class="label" id="confirmLabel">Confirm</span>
+            <h2 class="t-h2" id="confirmTitle">Are you sure?</h2>
+            <p id="confirmMessage"></p>
+            <ul class="dialog-items" id="confirmItems"></ul>
+            <div class="field" id="confirmTypeField" hidden>
+                <label for="confirmTyped" id="confirmTypeLabel">Type CLEAR to confirm</label>
+                <input class="input" id="confirmTyped" autocomplete="off">
+            </div>
+            <div class="form-actions dialog-actions">
+                <button class="btn btn-secondary" type="button" id="confirmCancel">Cancel</button>
+                <button class="btn btn-primary" type="button" id="confirmAccept">Confirm</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="icons.js"></script>
+    <script src="script.js"></script>
+    <script src="persistence.js"></script>
+
+</body>
+</html>
